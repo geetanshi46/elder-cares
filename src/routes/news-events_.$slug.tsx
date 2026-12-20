@@ -223,6 +223,44 @@ function ArticlePage() {
                 </div>
               )}
 
+{/* AWARD PHOTO GALLERY */}
+{article.gallery && article.gallery.length > 0 && (
+  <div className="rounded-[2rem] border border-border bg-card p-6 shadow-soft sm:p-8">
+
+    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+      Awards & Recognitions
+    </p>
+
+    <h2 className="mt-3 text-2xl font-bold text-[#263746]">
+      Highlights from the Award Ceremony
+    </h2>
+
+    <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+      {article.gallery.map((photo, index) => (
+        <figure
+          key={photo.image}
+          className={`overflow-hidden rounded-2xl border border-[#ED6439]/15 bg-[#FAF6F0] ${
+            index === 0 ? "sm:col-span-2" : ""
+          }`}
+        >
+          <div className="overflow-hidden p-3">
+            <img
+              src={photo.image}
+              alt={photo.caption}
+              loading="lazy"
+              className="mx-auto max-h-[480px] w-full rounded-xl object-contain"
+            />
+          </div>
+
+          <figcaption className="border-t border-border bg-white px-4 py-4 text-center text-sm font-semibold text-[#263746]">
+            {photo.caption}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+)}
+
               {/* ARTICLE FULL TEXT */}
               <div className="rounded-[2rem] border border-border bg-card p-7 shadow-soft sm:p-9 lg:p-10">
                 <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">

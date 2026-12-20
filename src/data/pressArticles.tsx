@@ -1,3 +1,8 @@
+import healthverseCeremony from "@/assets/new&events/Award photo.jpeg";
+import healthverseClipping from "@/assets/new&events/Deccan Herald 16.12.2026.jpeg";
+import healthverseCertificate from "@/assets/recognitions/Times Group Healthverse Award .jpeg";
+import healthverseTrophy from "@/assets/recognitions/Times Group Healthverse Award Momento .jpeg";
+
 import clippingDeccanHerald2018 from "@/assets/new&events/deccan-herald-600x856.jpg.jpeg";
 import clippingHinduHomeless from "@/assets/new&events/25000-homeless.jpg.jpeg";
 import clippingTimesOfIndia2025 from "@/assets/new&events/IMG-20250801-WA0012.jpg.jpeg";
@@ -16,6 +21,10 @@ export interface PressArticle {
   summary: string;
   content: string;
   image?: string;
+  gallery?: {
+    image: string;
+    caption: string;
+  }[];
   category?: string;
 }
 
@@ -25,12 +34,54 @@ export interface PressClipping {
   title: string;
   publication: string;
   date: string;
-  category: "Helplines & Abuse" | "Dementia Care" | "Senior Livelihood" | "Destitute Care" | "Advocacy & CSR";
+  category:
+    | "Helplines & Abuse"
+    | "Dementia Care"
+    | "Senior Livelihood"
+    | "Destitute Care"
+    | "Advocacy & CSR"
+    | "Awards & Recognitions";
   summary: string;
   relatedSlug?: string;
 }
 
 export const pressArticles: PressArticle[] = [
+    {
+    slug: "healthverse-awards-2026",
+    title: "Nightingales Medical Trust wins geriatric care award",
+    publication: "Deccan Herald",
+    date: "December 2026",
+    image: healthverseClipping,
+    category: "Awards & Recognitions",
+
+    gallery: [
+      {
+        image: healthverseCeremony,
+        caption: "Times Network Healthverse Awards 2026 Ceremony",
+      },
+      {
+        image: healthverseCertificate,
+        caption: "Excellence in Geriatric & Senior Care Award Certificate",
+      },
+      {
+        image: healthverseTrophy,
+        caption: "Healthverse Awards 2026 Trophy",
+      },
+    ],
+
+    summary:
+      "Nightingales Medical Trust received the Excellence in Geriatric & Senior Care award at the Times Network Healthverse Awards 2026.",
+
+    content: `
+Nightingales Medical Trust (NMT), Bengaluru, was honoured at the Times Network Healthverse Awards 2026 in the category of Excellence in Geriatric & Senior Care.
+
+The award was presented in New Delhi by Union Health and Family Welfare Minister JP Nadda.
+
+The recognition celebrates nearly three decades of Nightingales Medical Trust's dedicated work towards improving the quality of life of senior citizens and persons living with dementia through innovative, compassionate and need-based care.
+
+This achievement reflects the Trust's continued commitment to promoting dignity, well-being and quality care for older adults.
+`,
+  },
   {
     slug: "bengaluru-more-aware-of-elders-helpline",
     title: "Bengaluru more aware of elders’ helpline",
@@ -379,6 +430,17 @@ The day also marked 20 years of Elders' Helpline (1090), set up for elders in di
 ];
 
 export const pressClippings: PressClipping[] = [
+    {
+    id: "dh-healthverse-awards-2026",
+    image: healthverseClipping,
+    title: "Nightingales Medical Trust wins geriatric care award",
+    publication: "Deccan Herald",
+    date: "December 2026",
+    category: "Awards & Recognitions",
+    summary:
+      "Nightingales Medical Trust was honoured with the Excellence in Geriatric & Senior Care award at the Times Network Healthverse Awards 2026, recognising nearly three decades of dedicated service to senior citizens and persons living with dementia.",
+    relatedSlug: "healthverse-awards-2026",
+  },
   {
     id: "dh-helpline-2018",
     image: clippingDeccanHerald2018,

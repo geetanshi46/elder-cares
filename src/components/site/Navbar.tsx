@@ -313,7 +313,7 @@ function MobileSubmenu({
               handleHashLinkClick(e, item);
               closeMenu();
             }}
-            className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[13.5px] text-muted-foreground transition-colors hover:bg-primary-soft hover:text-primary-deep"
+            className="flex items-center justify-between rounded-lg px-2 py-1.5 text-[13.5px] text-muted-foreground transition-colors hover:bg-primary-soft hover:text-primary-deep"
           >
             <span>{item.label}</span>
             {item.children && <ChevronRight className="h-3.5 w-3.5 shrink-0" />}
@@ -450,7 +450,7 @@ export function Navbar() {
           TOP CONTACT STRIP
           ========================================================= */}
       <div className="bg-[#D9533B] text-white">
-        <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1680px] px-3 sm:px-6 lg:px-8 2xl:px-10">
           <div
             className="
               flex
@@ -550,29 +550,26 @@ export function Navbar() {
           MAIN NAVBAR
           ========================================================= */}
       <div
-        className="
-          mx-auto
-          flex
-          max-w-7xl
-          items-center
-          gap-4
-          px-3
-          py-2
-          sm:gap-5
-          sm:px-6
-          sm:py-2.5
-          lg:px-8
-          lg:py-3
-          xl:grid
-          xl:grid-cols-[210px_minmax(0,1fr)_auto]
-          xl:items-center
-          xl:gap-4
-          xl:py-3.5
-          xl:pr-8
-          2xl:grid-cols-[220px_minmax(0,1fr)_auto]
-          2xl:gap-5
-        "
-      >
+  className="
+    mx-auto
+    flex
+    w-full
+    max-w-[1680px]
+    items-center
+    gap-4
+    px-3
+    py-2
+    sm:gap-5
+    sm:px-6
+    sm:py-2.5
+    lg:px-8
+    lg:py-3
+    xl:gap-5
+    xl:py-3.5
+    2xl:gap-8
+    2xl:px-10
+  "
+>
         {/* =======================================================
             HORIZONTAL LOGO
             ======================================================= */}
@@ -618,18 +615,18 @@ export function Navbar() {
             DESKTOP NAVIGATION
             ======================================================= */}
         <nav
-          aria-label="Primary"
-          className="
-            hidden
-            min-w-0
-            items-center
-            justify-center
-            gap-0
-            xl:flex
-            xl:px-1
-            2xl:gap-0.5
-          "
-        >
+  aria-label="Primary"
+  className="
+    hidden
+    min-w-0
+    flex-1
+    items-center
+    justify-center
+    gap-0
+    min-[1440px]:flex
+    2xl:gap-1
+  "
+>
           {NAV_LINKS.map((link) =>
             link.children ? (
               <div key={link.label} className="group relative py-2">
@@ -644,7 +641,7 @@ export function Navbar() {
                     gap-1
                     whitespace-nowrap
                     rounded-full
-                    px-2.5
+                    px-2
                     py-2
                     text-[13px]
                     font-semibold
@@ -655,7 +652,7 @@ export function Navbar() {
                     hover:text-primary-deep
                     group-hover:bg-primary-soft
                     group-hover:text-primary-deep
-                    2xl:px-3
+                    2xl:px-2.5
                     2xl:text-[13.5px]
                   "
                 >
@@ -710,7 +707,7 @@ export function Navbar() {
                 className="
                   whitespace-nowrap
                   rounded-full
-                  px-2.5
+                  px-2
                   py-2
                   text-[13px]
                   font-semibold
@@ -719,7 +716,7 @@ export function Navbar() {
                   duration-200
                   hover:bg-primary-soft
                   hover:text-primary-deep
-                  2xl:px-3
+                  2xl:px-2.5
                   2xl:text-[13.5px]
                 "
               >
@@ -733,17 +730,16 @@ export function Navbar() {
             RIGHT ACTIONS
             ======================================================= */}
         <div
-          className="
-            ml-auto
-            flex
-            shrink-0
-            items-center
-            gap-3
-            xl:ml-0
-            xl:justify-self-end
-            2xl:gap-3.5
-          "
-        >
+  className="
+    ml-auto
+    flex
+    shrink-0
+    items-center
+    gap-3
+    min-[1440px]:ml-0
+    2xl:gap-4
+  "
+>
           {/* SEARCH */}
           <button
             type="button"

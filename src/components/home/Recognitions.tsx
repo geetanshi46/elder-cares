@@ -9,7 +9,16 @@ import nammaBengaluru from "@/assets/recognitions/nammabengaluru-award.webp";
 import paulHarris from "@/assets/recognitions/paul-harris-fellowship.webp";
 import rotaryPioneer from "@/assets/recognitions/rotary-pioneer-award.webp";
 import ipsAward from "@/assets/recognitions/ips-kc-award.webp";
+import healthverseAward from "@/assets/recognitions/Times Group Healthverse Award .jpeg";
+
 const RECOGNITIONS = [
+  {
+    image: healthverseAward,
+    title: "Times Network Healthverse Awards 2026",
+    description:
+      "Excellence in Geriatric & Senior Care — Recognised for nearly three decades of dedicated service to senior citizens and persons living with dementia.",
+  },
+
   {
     image: internationalResearch,
     title: "International Research Award 2011",
