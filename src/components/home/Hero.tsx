@@ -6,7 +6,7 @@ import heroImage5 from "@/assets/heroImage5.webp";
 
 import aboutImage from "@/assets/aboutImage.webp";
 
-import { ArrowUpRight, HeartHandshake } from "lucide-react";
+import { ArrowUpRight, HeartHandshake, FileText } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const heroSlides = [
@@ -562,6 +562,48 @@ export function Hero() {
   </div>
 
 </div>
+
+
+
+{/* SOCIAL STOCK EXCHANGE SECTION */}
+<section
+  aria-labelledby="sse-heading"
+  className="relative w-full border-y border-[#E8D8CA] bg-[#FFF4EB] py-8 sm:py-10"
+>
+  <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+
+    <h2
+      id="sse-heading"
+      className="font-display text-xl font-bold text-[#24333B] sm:text-2xl lg:text-3xl"
+    >
+      Proposed Listing on Social Stock Exchange
+    </h2>
+
+    <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-[#ED6439]" />
+
+    <a
+      href="/documents/draft-fund-raising-document-nmt-bse.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-5 inline-flex max-w-full items-center justify-center gap-2 rounded-full bg-[#ED6439] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:bg-[#D9533B] sm:text-base"
+    >
+      <FileText
+        className="h-5 w-5 shrink-0"
+        aria-hidden="true"
+      />
+
+      <span>
+        View Draft Fund Raising Document (DFRD)
+      </span>
+
+      <ArrowUpRight
+        className="h-4 w-4 shrink-0"
+        aria-hidden="true"
+      />
+    </a>
+
+  </div>
+</section>
 
       {/* =========================================================
           NIGHTINGALES MEDICAL TRUST SECTION
