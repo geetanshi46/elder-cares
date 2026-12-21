@@ -6,8 +6,12 @@ import heroImage5 from "@/assets/heroImage5.webp";
 
 import aboutImage from "@/assets/aboutImage.webp";
 
-import { ArrowUpRight, HeartHandshake, FileText } from "lucide-react";
-import { useEffect, useState } from "react";
+import {
+  ArrowUpRight,
+  HeartHandshake,
+  FileText,
+} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const heroSlides = [
   {
@@ -32,8 +36,104 @@ const heroSlides = [
   },
 ];
 
+/* Styles for the Social Stock Exchange announcement.
+   Animations run only once the section has been scrolled into view. */
+const sseStyles = `
+  .sse-stage {
+    background: #FFF8ED;
+  }
+  .sse-ghost {
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(237, 100, 57, 0.18);
+  }
+  .sse-letter {
+    transform-origin: top center;
+    box-shadow: 9px 9px 0 #ED6439, 0 16px 34px rgba(31, 42, 48, 0.12);
+  }
+  @media (min-width: 1024px) {
+    .sse-letter { transform-origin: left center; }
+  }
+  .sse-airmail {
+    background: repeating-linear-gradient(135deg, #ED6439 0 18px, #FFFDFA 18px 26px, #1F2A30 26px 44px, #FFFDFA 44px 52px);
+  }
+  .sse-mark {
+    background: linear-gradient(transparent 62%, #FBD0B8 62%);
+  }
+  .sse-dots {
+    background: radial-gradient(circle, #ED6439 3.5px, transparent 4px) 0 0 / 12px 12px repeat-x;
+  }
+  .sse-flap-shut { transform-origin: 170px 100px; transform: scaleY(0); }
+  .sse-flap-open { transform-origin: 170px 100px; }
+  .sse-orbit { transform-origin: 170px 150px; }
+
+  .sse-ribbon::after,
+  .sse-button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -180px;
+    width: 90px;
+    background: rgba(255, 255, 255, 0.4);
+    transform: skewX(-20deg);
+    pointer-events: none;
+  }
+
+  .sse-wait .sse-envelope,
+  .sse-play .sse-envelope { animation: sse-float 7s ease-in-out 2.4s infinite; }
+  .sse-wait .sse-flap-shut,
+  .sse-play .sse-flap-shut { animation: sse-shut 0.4s ease-in 0.3s both; }
+  .sse-wait .sse-flap-open,
+  .sse-play .sse-flap-open { animation: sse-open 0.4s ease-out 0.7s both; }
+  .sse-wait .sse-note,
+  .sse-play .sse-note { animation: sse-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1s both; }
+  .sse-wait .sse-letter,
+  .sse-play .sse-letter { animation: sse-unfold 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both; }
+  .sse-wait .sse-dots,
+  .sse-play .sse-dots { animation: sse-count 1.8s steps(36) 1.6s both; }
+  .sse-wait .sse-orbit,
+  .sse-play .sse-orbit { animation: sse-spin 40s linear infinite; }
+  .sse-wait .sse-bit,
+  .sse-play .sse-bit { animation: sse-float 4s ease-in-out infinite; }
+  .sse-wait .sse-bit-2,
+  .sse-play .sse-bit-2 { animation-delay: 1.2s; }
+  .sse-wait .sse-bit-3,
+  .sse-play .sse-bit-3 { animation-delay: 2.1s; }
+  .sse-wait .sse-ribbon::after,
+  .sse-play .sse-ribbon::after { animation: sse-sweep 5s ease-in-out 1.8s infinite; }
+  .sse-wait .sse-button::after,
+  .sse-play .sse-button::after { animation: sse-sweep 6s ease-in-out 2.2s infinite; }
+
+  .sse-wait *,
+  .sse-wait *::after { animation-play-state: paused !important; }
+
+  @keyframes sse-shut { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+  @keyframes sse-open { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes sse-rise { from { transform: translateY(90px); } to { transform: none; } }
+  @keyframes sse-unfold {
+    from { opacity: 0; transform: perspective(1200px) rotateY(-35deg); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes sse-count { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes sse-float { 50% { transform: translateY(-7px); } }
+  @keyframes sse-spin { to { transform: rotate(360deg); } }
+  @keyframes sse-sweep { 0% { left: -180px; } 30%, 100% { left: 115%; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sse-stage *,
+    .sse-stage *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+`;
+
 export function Hero() {
   const [activeSlide, setActiveSlide] = useState(0);
+
+  // "idle" is what the server renders: everything visible, nothing moving.
+  const [ssePhase, setSsePhase] = useState<"idle" | "wait" | "play">("idle");
+  const sseRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -41,6 +141,27 @@ export function Hero() {
     }, 3000);
 
     return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const node = sseRef.current;
+    if (!node || !("IntersectionObserver" in window)) return;
+
+    setSsePhase("wait");
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setSsePhase("play");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(node);
+
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -565,43 +686,104 @@ export function Hero() {
 
 
 
-{/* SOCIAL STOCK EXCHANGE SECTION */}
+{/* =========================================================
+    SOCIAL STOCK EXCHANGE ANNOUNCEMENT
+    ========================================================= */}
+
 <section
+  ref={sseRef}
   aria-labelledby="sse-heading"
-  className="relative w-full border-y border-[#E8D8CA] bg-[#FFF4EB] py-8 sm:py-10"
+  className={`sse-stage sse-${ssePhase} relative w-full overflow-hidden px-5 py-7 text-[#1F2A30] lg:py-8`}
 >
-  <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+  <style dangerouslySetInnerHTML={{ __html: sseStyles }} />
 
-    <h2
-      id="sse-heading"
-      className="font-display text-xl font-bold text-[#24333B] sm:text-2xl lg:text-3xl"
+  <div
+    aria-hidden="true"
+    className="sse-ghost pointer-events-none absolute -bottom-16 -right-5 hidden select-none font-display text-[200px] font-extrabold leading-none lg:block"
+  >
+    SSE
+  </div>
+
+  <div className="relative mx-auto grid max-w-4xl grid-cols-1 items-center gap-4 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-0">
+
+    {/* ENVELOPE */}
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 340 300"
+      className="sse-envelope relative z-10 mx-auto w-[150px] overflow-visible lg:w-[205px]"
     >
-      Proposed Listing on Social Stock Exchange
-    </h2>
+      <circle className="sse-orbit" cx="170" cy="150" r="172" fill="none" stroke="#F8C39E" strokeOpacity="0.5" strokeWidth="2" strokeDasharray="2 12" />
+      <path className="sse-bit" d="M20 24l34-10 10 34-34 10Z" fill="#F8C39E" />
+      <path className="sse-bit sse-bit-2" d="M300 40l30 14-14 30-30-14Z" fill="#F8C39E" />
+      <path className="sse-bit sse-bit-3" d="M8 250l24-6 6 24-24 6Z" fill="#ED6439" />
+      <path className="sse-flap-open" d="M20 100L170 8L320 100Z" fill="#C94F29" />
+      <rect x="20" y="100" width="300" height="180" fill="#A93F1F" />
+      <g className="sse-note">
+        <g transform="rotate(-4 170 120)">
+          <rect x="52" y="40" width="236" height="190" fill="#FFFDFA" />
+          <path d="M76 72H196M76 90H262M76 106H240" stroke="#D8C9BC" strokeWidth="5" />
+        </g>
+      </g>
+      <path d="M20 100L170 196L320 100V280H20Z" fill="#ED6439" />
+      <path d="M20 280L170 176L320 280Z" fill="#F4774D" />
+      <path className="sse-flap-shut" d="M20 100L170 198L320 100Z" fill="#D9552D" />
+      <circle cx="170" cy="200" r="29" fill="#1F2A30" />
+      <circle cx="170" cy="200" r="23" fill="none" stroke="#F8C39E" strokeDasharray="3 3" />
+      <text x="170" y="205" textAnchor="middle" fontSize="14" fontWeight="800" fill="#FFF4EB">
+        NMT
+      </text>
+    </svg>
 
-    <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-[#ED6439]" />
+    {/* ANNOUNCEMENT LETTER */}
+    <div className="sse-letter relative mx-4 bg-[#FFFDFA]">
+      <div aria-hidden="true" className="sse-airmail h-[9px]" />
 
-    <a
-      href="/documents/draft-fund-raising-document-nmt-bse.pdf"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="mt-5 inline-flex max-w-full items-center justify-center gap-2 rounded-full bg-[#ED6439] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:bg-[#D9533B] sm:text-base"
-    >
-      <FileText
-        className="h-5 w-5 shrink-0"
-        aria-hidden="true"
-      />
+      <div className="px-5 pb-5 pt-4 sm:px-8">
 
-      <span>
-        View Draft Fund Raising Document (DFRD)
-      </span>
+        {/* HEADING RIBBON */}
+        <div className="sse-ribbon relative -mx-9 mb-4 overflow-hidden bg-[#ED6439] px-9 py-3 shadow-[0_12px_22px_rgba(31,42,48,0.25)] sm:-mx-12 sm:px-12">
+          <h2
+            id="sse-heading"
+            className="text-balance font-display text-[1.35rem] font-extrabold leading-[1.15] tracking-tight text-[#1F2A30] sm:text-[1.75rem]"
+          >
+            Proposed Listing on Social Stock Exchange
+          </h2>
+        </div>
 
-      <ArrowUpRight
-        className="h-4 w-4 shrink-0"
-        aria-hidden="true"
-      />
-    </a>
+        {/* CLIENT PROVIDED CONTENT */}
+        <p className="max-w-[74ch] text-sm leading-[1.65] text-[#39454C] sm:text-[14.5px]">
+          Nightingales Medical Trust intends to issue{" "}
+          <strong className="sse-mark text-[#1F2A30]">
+            105 lac Zero Coupon Zero Principal (ZCZP) Instruments
+          </strong>{" "}
+          of face value Re 1 each aggregating an amount of{" "}
+          <strong className="text-[#1F2A30]">Rs. 105 lac</strong> on Social
+          Stock Exchange (SSE) of Bombay Stock Exchange (BSE). Draft Fund
+          Raising Document (DFRD) has been submitted to BSE for their in
+          principle approval. Proceeds of the Issue will be Utilized for{" "}
+          <strong className="sse-mark text-[#1F2A30]">
+            Care of 36 Residents with Dementia at Nightingales Smriti Gram.
+          </strong>
+        </p>
 
+        {/* 36 dots for the 36 residents */}
+        <div aria-hidden="true" className="sse-dots mb-4 mt-3 h-3 w-[432px] max-w-full" />
+
+        {/* VIEW PDF BUTTON */}
+        <a
+          href="/documents/draft-fund-raising-document-nmt-bse.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="sse-button relative inline-flex min-h-[44px] max-w-full items-center gap-3 overflow-hidden bg-[#ED6439] px-4 py-2.5 text-sm font-extrabold text-[#1F2A30] transition hover:-translate-y-0.5 hover:bg-[#FF7E52] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#1F2A30] sm:px-5"
+        >
+          <FileText className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <span>View Draft Fund Raising Document (DFRD)</span>
+          <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <span className="sr-only">(PDF, opens in a new tab)</span>
+        </a>
+
+      </div>
+    </div>
   </div>
 </section>
 
